@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Boutique React
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Une mini-boutique en React et TypeScript : catalogue, recherche, filtre par catégorie et panier.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+## Comparaison des deux ateliers
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Combien de fois fallait-il réafficher ?**
+Dans l'atelier 1 : 10 appels directs (7 à afficherPanier() et 3 à afficherCatalogue()), plus 2 écouteurs d'événements qui appelaient afficherCatalogue. Dans l'atelier 2 : aucun, React réaffiche quand l'état change.
 
-## Expanding the Oxlint configuration
+**Quels fichiers sont identiques ?**
+types.ts, catalogue.ts, outils.ts et panier.ts, car ils contiennent des données et des calculs sans toucher à la page.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**Un avantage et une difficulté**
+Avantage : l'écran se met à jour tout seul.
+Difficulté : comprendre les composants et les props.
